@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>交互点云 · Scene Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage" id="viewport">
+    <canvas id="canvas" aria-label="三维点云：拖动旋转，滚轮缩放；键盘加减号缩放，Home 重置" tabindex="0"></canvas>
+    <header class="top">
+      <div class="title"><span class="eyebrow">INTERACTIVE POINT CLOUD</span><h1 id="viewTitle">正在载入场景</h1><p><span id="totalPoints">—</span> 个点 <span class="divider">/</span> <span id="renderInfo">完整 PLY</span></p></div>
+      <a id="downloadPly" class="download" hidden download>下载 PLY ↗</a>
+    </header>
+    <div class="tools" aria-label="点云视角控制">
+      <button id="fitSubject" title="聚焦首帧主体">主体</button><button id="fitAll" title="显示全部点云范围">全景</button><button id="resetView" title="恢复默认视角">重置 ↺</button>
+      <label class="size" for="pointSize">点大小 <input id="pointSize" type="range" min="0.5" max="5" step="0.25" value="2"><output id="pointSizeValue">2 px</output></label>
+      <label class="rotate"><input type="checkbox" id="autoRotate">自动旋转</label>
+    </div>
+    <section class="status" id="status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><p id="statusText">正在读取场景信息…</p></section>
+    <section class="error" id="errorBox" role="alert" hidden><h2>暂时无法显示点云</h2><p id="errorText"></p><p>可以下载 PLY 文件，使用本地点云软件查看。</p><button id="retryButton">重新载入</button></section>
+    <footer class="bottom">
+      <div id="frameSection" hidden><div class="frame-head"><span>来源帧累积</span><output id="frameValue">—</output><span id="visiblePoints">—</span><span>点</span></div><div class="frame-controls"><button id="playFrames">播放累积</button><input id="frameRange" aria-label="显示至来源帧" type="range" min="0" max="0" value="0" step="1"></div></div>
+      <div class="help"><span>拖动旋转 · 滚轮缩放 · 双指平移 / 缩放</span><span id="viewHint">相对尺度 · 保留完整点云</span></div>
+    </footer>
+  </main>
+  <script src="../scenes.js"></script>
+  <script src="../ply-transfer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

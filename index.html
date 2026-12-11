@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>场景图集 · 视频与三维空间</title>
+  <meta name="description" content="探索数据集与 iphone随拍生成视频的 VGGT 三维重建。按场景浏览、播放视频、交互查看与下载完整 PLY 点云。">
+  <meta name="theme-color" content="#f2f3ed">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="#" aria-label="场景图集首页"><span class="brand-mark" aria-hidden="true">⠿</span><span>场景图集<small>SCENE ATLAS</small></span></a><nav aria-label="主导航"><a href="#explore">空间浏览</a><a href="#library">全部场景 <span id="navCount">18</span></a></nav><span class="edition">VGGT / COLLECTION 01</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow"><span></span> <strong>IMAGE → VIDEO → POINT CLOUD</strong></p><h1>从画面，到视频，再到空间</h1></div><p class="intro-copy">将世界模型生成的2D新视角视频，转换为可探索的三维点云。<br>播放、旋转，或下载完整的重建结果。</p></section>
+    <section class="explorer" id="explore" aria-label="场景浏览器">
+      <div class="scene-heading"><div class="scene-title-line"><span class="scene-number" id="sceneNumber">01 / 18</span><div><h2 id="sceneName">正在载入场景…</h2><p id="sceneDescription"></p></div></div><div class="scene-tags" id="sceneTags"></div></div>
+      <div class="workspace">
+        <section class="video-panel"><div class="panel-bar"><div role="tablist" aria-label="视频类型"><button id="sourceTab" role="tab" aria-selected="true" aria-controls="videoContent">生成视频</button><button id="reconTab" role="tab" aria-selected="false" aria-controls="videoContent">重建预览</button></div><a id="videoDownload" download aria-label="下载当前视频">下载 ↙</a></div><div class="video-content" id="videoContent" role="tabpanel"><video id="sceneVideo" controls playsinline preload="metadata" aria-label="当前场景视频"></video><div class="video-error" id="videoError" hidden>视频暂时无法播放，请下载后查看。</div></div><div class="panel-caption"><span id="videoCaption">正在载入视频信息…</span><span>VIDEO</span></div></section>
+        <section class="cloud-panel"><div class="panel-bar"><span class="cloud-label"><i></i> 三维点云</span><a id="plyDownload" download>下载 PLY ↙</a></div><div class="cloud-stage" id="cloudStage"><div class="cloud-placeholder" id="cloudPlaceholder"><img id="cloudPoster" alt="当前场景的原视频画面"><div class="load-cloud-content"><span class="orbit-icon" aria-hidden="true">✧</span><button id="loadCloud">进入三维空间 <span>↗</span></button><p id="cloudSize">按需载入完整点云</p></div></div><iframe id="cloudFrame" title="交互式三维点云" hidden loading="lazy" allow="fullscreen"></iframe></div><div class="panel-caption"><span>拖动旋转 · 滚轮缩放 · 双指操作</span><span>3D SPACE</span></div></section>
+      </div>
+      <div class="scene-bottom"><p><span class="status-dot"></span><span id="sceneNote">保留完整彩色点云</span></p><div class="scene-pager"><button id="previousScene" aria-label="上一个场景">←</button><span id="sceneId"></span><button id="nextScene" aria-label="下一个场景">→</button></div></div>
+    </section>
+    <section class="library" id="library"><div class="library-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>场景选择</h2></div><div class="filters" role="group" aria-label="筛选场景"><button data-filter="all" aria-pressed="true">全部 <span id="allCount">18</span></button><button data-filter="dataset" aria-pressed="false">数据集 <span id="datasetCount">15</span></button><button data-filter="iphone" aria-pressed="false">iphone随拍生成 <span id="iphoneCount">3</span></button></div></div><div id="sceneGrid" class="scene-grid" aria-live="polite"></div><p class="collection-error" id="collectionError" hidden></p></section>
+  </main>
+  <footer><span class="footer-brand">SCENE ATLAS</span><p>生成视频 × VGGT 三维重建</p><a href="#">回到顶部 ↑</a></footer>
+  <script src="./scenes.js"></script>
+  <script src="./ply-transfer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
